@@ -564,6 +564,57 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
   .d i{font-size:10.5px;letter-spacing:-.8px;padding:1px}
   .month{gap:2px}
 }
+
+/* ===== 크리스마스 테마 가안 (색·배경·장식만 덮어씀) ===== */
+:root{
+  --g:#9B2335; --g-ink:#8B2332; --g-soft:#F9EAEA;
+  --b:#244B3C; --b-ink:#183427; --b-soft:#E8F0EB; --b-mid:#CFE0D6;
+  --ink:#342D28; --text:#5C524A; --muted:#85796E; --line:#E9E0D2; --line2:#F3EDE2;
+  --bg:#FAF6EE; --card:#FFFEFB;
+  --gold:#C5A46D; --kraft:#A68B70;
+}
+body{background:#FFFDF9}
+a{color:var(--b)}
+.btn-fill:hover{box-shadow:0 6px 16px rgba(36,75,60,.25)}
+.card,.hero-r{border-color:#E8DCC6}
+.card{box-shadow:0 1px 0 rgba(197,164,109,.25)}
+/* 헤더: 전구 줄 */
+header{background:rgba(255,253,249,.95);border-bottom:1px solid #E8DCC6;position:sticky}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;pointer-events:none;
+  background:
+   radial-gradient(circle at 7px 3px,#C5A46D 0 2.5px,transparent 3px) 0 0/56px 9px,
+   radial-gradient(circle at 21px 3px,#9B2335 0 2.5px,transparent 3px) 0 0/56px 9px,
+   radial-gradient(circle at 35px 3px,#E9D8A6 0 2.5px,transparent 3px) 0 0/56px 9px,
+   radial-gradient(circle at 49px 3px,#244B3C 0 2.5px,transparent 3px) 0 0/56px 9px;
+  opacity:.85}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:repeating-linear-gradient(90deg,#9B2335 0 18px,#FFFDF9 18px 24px,#244B3C 24px 42px,#FFFDF9 42px 48px)}
+nav a.active::after{background:var(--g)}
+/* 섹션 교차 배경: 웜 아이보리 */
+section:nth-of-type(odd){background:var(--bg)}
+.eyebrow::before{background:linear-gradient(90deg,#9B2335,#C5A46D)}
+.sec-title h2::after{content:"";display:block;width:36px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,#C5A46D,#E9D8A6)}
+/* 히어로 */
+.hero{background:#FFFDF9}
+.hero-slider{background:linear-gradient(115deg,#FFFDF9 0%,#FBF4E8 55%,#F4E6D3 100%);border-color:#E8DCC6;box-shadow:0 10px 30px rgba(139,35,50,.07)}
+.hero-art{display:none}
+.hero-slider::before{content:"";position:absolute;z-index:2;top:0;right:36px;width:352px;height:250px;pointer-events:none;
+  background:url(img/xmas-hero-desktop.svg) right bottom/contain no-repeat}
+.hero-slider::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at 12% 18%,rgba(197,164,109,.35) 0 1.5px,transparent 2px) 0 0/90px 90px,
+             radial-gradient(circle at 62% 70%,rgba(255,255,255,.9) 0 2px,transparent 2.5px) 0 0/130px 130px;opacity:.7}
+.hero-tag{background:#9B2335}
+.hero-tag::before{background:#E9D8A6;box-shadow:0 0 0 3px rgba(233,216,166,.35)}
+.hero-tag.up{background:#fff;color:var(--b)}
+.hero-r{background:rgba(255,253,249,.97);box-shadow:0 10px 30px rgba(52,45,40,.08)}
+.chips span{border-color:#E4D6BC;background:#FFFBF3}
+.b-open{box-shadow:inset 0 0 0 1.5px var(--g)}
+.b-warm{background:var(--b-soft);color:var(--b)}
+@media (max-width:1100px){.hero-slider::before{width:300px;height:213px;right:12px}}
+@media (max-width:700px){.hero-slider::before{top:auto;bottom:0;right:0;width:100%;height:230px;opacity:1;background-image:url(img/xmas-hero-mobile.svg);background-position:center bottom}}
+@media (max-width:700px){.hero-slider{padding-bottom:250px}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+/* ===== /가안 ===== */
 </style>
 </head>
 <body>
@@ -653,7 +704,6 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
       <span class="hero-tag">캠페인</span>
       <h1>크리스마스 연합전</h1>
       <div class="chips"><span>12/5 · 12/15 · 12/23 (3회)</span><span>슬기로운생활 15%</span><span>당사 50 : 셀러 50</span></div>
-      <svg viewBox="0 0 300 110" width="100%" role="img" aria-label="크리스마스 일러스트" style="display:block;max-width:300px;border-radius:14px;background:linear-gradient(90deg,#F1FAF3,#EBEFFB)"><g fill="#fff" opacity=".9"><circle cx="20" cy="14" r="3"/><circle cx="70" cy="70" r="2.4"/><circle cx="130" cy="20" r="2"/><circle cx="190" cy="80" r="3"/><circle cx="240" cy="16" r="2.4"/><circle cx="284" cy="64" r="2"/></g><g transform="translate(30 8) scale(1)"><polygon points="30,0 52,30 8,30" fill="#00801A"/><polygon points="30,18 58,52 2,52" fill="#00A81B"/><polygon points="30,38 64,74 -4,74" fill="#00C01E"/><rect x="26" y="74" width="8" height="10" fill="#8A5A2B"/><polygon points="30,-8 32.6,-2 39,-1.6 34,2.4 35.8,8.6 30,5 24.2,8.6 26,2.4 21,-1.6 27.4,-2" fill="#F5C518"/><circle cx="22" cy="44" r="3.4" fill="#E5322D"/><circle cx="40" cy="62" r="3.4" fill="#F5C518"/><circle cx="18" cy="66" r="3.4" fill="#0028AC"/><circle cx="34" cy="28" r="3" fill="#E5322D"/></g><g transform="translate(210 8) scale(1)"><polygon points="30,0 52,30 8,30" fill="#00801A"/><polygon points="30,18 58,52 2,52" fill="#00A81B"/><polygon points="30,38 64,74 -4,74" fill="#00C01E"/><rect x="26" y="74" width="8" height="10" fill="#8A5A2B"/><polygon points="30,-8 32.6,-2 39,-1.6 34,2.4 35.8,8.6 30,5 24.2,8.6 26,2.4 21,-1.6 27.4,-2" fill="#F5C518"/><circle cx="22" cy="44" r="3.4" fill="#E5322D"/><circle cx="40" cy="62" r="3.4" fill="#F5C518"/><circle cx="18" cy="66" r="3.4" fill="#0028AC"/><circle cx="34" cy="28" r="3" fill="#E5322D"/></g><g transform="translate(112 40)"><rect x="0" y="22" width="46" height="38" rx="4" fill="#E5322D"/><rect x="20" y="22" width="6" height="38" fill="#F5C518"/><rect x="-3" y="14" width="52" height="12" rx="3" fill="#C8241F"/><rect x="20" y="14" width="6" height="12" fill="#F5C518"/><path d="M23 14 C 8 -4, -2 8, 23 14 C 48 8, 38 -4, 23 14Z" fill="none" stroke="#F5C518" stroke-width="3"/></g><rect x="0" y="100" width="300" height="10" fill="#fff" opacity=".85"/></svg>
       <div class="hero-cta"><a class="btn btn-line hero-dl" href="quote-xmas-allied.xlsx" download="크리스마스연합전_업체명.xlsx">크리스마스 연합전 제안양식 다운로드 (.xlsx)</a></div>
     </div>
     <div class="hero-r">
@@ -798,14 +848,6 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
       <article class="card pc" data-issue="신규 · 12/5·12/15·12/23 3회 진행" data-issue-until="2026-12-07">
         <div><span class="badge b-blue" data-status data-dates="2026-12-05,2026-12-15,2026-12-23" data-start="2026-12-05" data-end="2026-12-23">진행 중</span> <span class="badge b-gray">캠페인</span></div>
         <h3>크리스마스 연합전</h3>
-        <svg viewBox="0 0 600 96" width="100%" role="img" aria-label="크리스마스 일러스트" style="display:block;border-radius:12px;margin:14px 0 4px;background:linear-gradient(90deg,#F1FAF3,#EBEFFB)">
-          <g fill="#fff" opacity=".9"><circle cx="40" cy="18" r="3"/><circle cx="96" cy="60" r="2.4"/><circle cx="150" cy="22" r="2"/><circle cx="212" cy="70" r="3"/><circle cx="262" cy="16" r="2.4"/><circle cx="330" cy="64" r="2"/><circle cx="388" cy="20" r="3"/><circle cx="452" cy="72" r="2.4"/><circle cx="520" cy="18" r="2"/><circle cx="574" cy="58" r="3"/></g>
-          <g transform="translate(110 10)"><polygon points="30,0 52,30 8,30" fill="#00801A"/><polygon points="30,18 58,52 2,52" fill="#00A81B"/><polygon points="30,38 64,74 -4,74" fill="#00C01E"/><rect x="26" y="74" width="8" height="10" fill="#8A5A2B"/><polygon points="30,-8 32.6,-2 39,-1.6 34,2.4 35.8,8.6 30,5 24.2,8.6 26,2.4 21,-1.6 27.4,-2" fill="#F5C518"/><circle cx="22" cy="44" r="3.4" fill="#E5322D"/><circle cx="40" cy="62" r="3.4" fill="#F5C518"/><circle cx="18" cy="66" r="3.4" fill="#0028AC"/><circle cx="34" cy="28" r="3" fill="#E5322D"/></g>
-          <g transform="translate(250 24)"><rect x="0" y="22" width="46" height="38" rx="4" fill="#E5322D"/><rect x="20" y="22" width="6" height="38" fill="#F5C518"/><rect x="-3" y="14" width="52" height="12" rx="3" fill="#C8241F"/><rect x="20" y="14" width="6" height="12" fill="#F5C518"/><path d="M23 14 C 8 -4, -2 8, 23 14 C 48 8, 38 -4, 23 14Z" fill="none" stroke="#F5C518" stroke-width="3"/></g>
-          <g transform="translate(340 30)"><rect x="0" y="16" width="38" height="30" rx="4" fill="#0028AC"/><rect x="16" y="16" width="6" height="30" fill="#fff"/><rect x="-3" y="9" width="44" height="10" rx="3" fill="#001F86"/><rect x="16" y="9" width="6" height="10" fill="#fff"/></g>
-          <g transform="translate(440 10)"><polygon points="30,0 52,30 8,30" fill="#00801A"/><polygon points="30,18 58,52 2,52" fill="#00A81B"/><polygon points="30,38 64,74 -4,74" fill="#00C01E"/><rect x="26" y="74" width="8" height="10" fill="#8A5A2B"/><polygon points="30,-8 32.6,-2 39,-1.6 34,2.4 35.8,8.6 30,5 24.2,8.6 26,2.4 21,-1.6 27.4,-2" fill="#F5C518"/><circle cx="40" cy="46" r="3.4" fill="#E5322D"/><circle cx="22" cy="62" r="3.4" fill="#F5C518"/><circle cx="44" cy="68" r="3.4" fill="#0028AC"/></g>
-          <rect x="0" y="86" width="600" height="10" fill="#fff" opacity=".85"/>
-        </svg>
         <div class="soft">
           <span><b>행사 일자</b> 12/5(토) / 12/15(화) / 12/23(수) · 총 3회</span>
           <span><b>슬기로운생활 쿠폰</b> 15% 5천원 이상 최대 3만원</span>
@@ -924,10 +966,10 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
         <div class="head">2026년 12월 캠페인 일정표 <span>12/1 ~ 12/31</span></div>
         <div class="month">
           <span class="dow sun">일</span><span class="dow">월</span><span class="dow">화</span><span class="dow">수</span><span class="dow">목</span><span class="dow">금</span><span class="dow sat">토</span>
-          <div class="d off" data-date="2026-11-29">29</div><div class="d off" data-date="2026-11-30">30</div><div class="d ev1" data-date="2026-12-01">1<i>월첫 오픈</i></div><div class="d ev1" data-date="2026-12-02">2<i>월첫세일</i></div><div class="d ev1" data-date="2026-12-03">3<i>월첫세일</i></div><div class="d ev1" data-date="2026-12-04">4<i>월첫 종료 · 빡세일 신청</i></div><div class="d ev2" data-date="2026-12-05">5<i>🎄 크리스마스 연합전</i></div>
+          <div class="d off" data-date="2026-11-29">29</div><div class="d off" data-date="2026-11-30">30</div><div class="d ev1" data-date="2026-12-01">1<i>월첫 오픈</i></div><div class="d ev1" data-date="2026-12-02">2<i>월첫세일</i></div><div class="d ev1" data-date="2026-12-03">3<i>월첫세일</i></div><div class="d ev1" data-date="2026-12-04">4<i>월첫 종료 · 빡세일 신청</i></div><div class="d ev2" data-date="2026-12-05">5<i>크리스마스 연합전</i></div>
           <div class="d" data-date="2026-12-06">6</div><div class="d" data-date="2026-12-07">7</div><div class="d ev2" data-date="2026-12-08">8<i>디지털·가전 오픈</i></div><div class="d ev2" data-date="2026-12-09">9<i>빡세일 마감 · 쇼!핑 신청</i></div><div class="d ev2" data-date="2026-12-10">10<i>디지털·가전</i></div><div class="d ev2" data-date="2026-12-11">11<i>디지털·가전</i></div><div class="d ev2" data-date="2026-12-12">12<i>디지털·가전</i></div>
-          <div class="d ev2" data-date="2026-12-13">13<i>디지털·가전</i></div><div class="d ev2" data-date="2026-12-14">14<i>디지털·가전</i></div><div class="d ev3" data-date="2026-12-15">15<i>디지털 종료 · 빡세일 오픈 · 🎄 크리스마스 연합전 · 쇼!핑 마감 · 슈퍼마트 신청</i></div><div class="d ev3" data-date="2026-12-16">16<i>빡세일</i></div><div class="d ev3" data-date="2026-12-17">17<i>빡세일</i></div><div class="d ev3" data-date="2026-12-18">18<i>빡세일</i></div><div class="d ev3" data-date="2026-12-19">19<i>빡세일</i></div>
-          <div class="d ev3" data-date="2026-12-20">20<i>빡세일</i></div><div class="d ev4" data-date="2026-12-21">21<i>빡세일 종료 · 쇼!핑 오픈 · 슈퍼마트 마감</i></div><div class="d ev4" data-date="2026-12-22">22<i>월간쇼!핑</i></div><div class="d ev4" data-date="2026-12-23">23<i>월간쇼!핑 · 🎄 크리스마스 연합전</i></div><div class="d ev2" data-date="2026-12-24">24<i>쇼!핑 종료 · 슈퍼마트 오픈</i></div><div class="d ev2" data-date="2026-12-25">25<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-26">26<i>슈퍼마트&amp;라이프</i></div>
+          <div class="d ev2" data-date="2026-12-13">13<i>디지털·가전</i></div><div class="d ev2" data-date="2026-12-14">14<i>디지털·가전</i></div><div class="d ev3" data-date="2026-12-15">15<i>디지털 종료 · 빡세일 오픈 · 크리스마스 연합전 · 쇼!핑 마감 · 슈퍼마트 신청</i></div><div class="d ev3" data-date="2026-12-16">16<i>빡세일</i></div><div class="d ev3" data-date="2026-12-17">17<i>빡세일</i></div><div class="d ev3" data-date="2026-12-18">18<i>빡세일</i></div><div class="d ev3" data-date="2026-12-19">19<i>빡세일</i></div>
+          <div class="d ev3" data-date="2026-12-20">20<i>빡세일</i></div><div class="d ev4" data-date="2026-12-21">21<i>빡세일 종료 · 쇼!핑 오픈 · 슈퍼마트 마감</i></div><div class="d ev4" data-date="2026-12-22">22<i>월간쇼!핑</i></div><div class="d ev4" data-date="2026-12-23">23<i>월간쇼!핑 · 크리스마스 연합전</i></div><div class="d ev2" data-date="2026-12-24">24<i>쇼!핑 종료 · 슈퍼마트 오픈</i></div><div class="d ev2" data-date="2026-12-25">25<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-26">26<i>슈퍼마트&amp;라이프</i></div>
           <div class="d ev2" data-date="2026-12-27">27<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-28">28<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-29">29<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-30">30<i>슈퍼마트&amp;라이프</i></div><div class="d ev2" data-date="2026-12-31">31<i>슈퍼마트 종료</i></div><div class="d off" data-date="2027-01-01">1</div><div class="d off" data-date="2027-01-02">2</div>
         </div>
         <div class="legend">
@@ -936,7 +978,7 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
           <span><i class="sw ev3"></i>빡세일 크리스마스 선물</span>
           <span><i class="sw ev4"></i>월간쇼!핑</span>
           <span><i class="sw ev2"></i>슈퍼마트&amp;라이프</span>
-          <span>🎄 크리스마스 연합전 (12/5·12/15·12/23)</span>
+          <span>크리스마스 연합전 (12/5·12/15·12/23)</span>
         </div>
       </div>
     </div>
@@ -1338,5 +1380,21 @@ footer{padding:44px 0 36px;border-top:1px solid var(--line);background:#fff}
   window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
 })();
 </script>
-</body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,fl=[],dpr=Math.min(devicePixelRatio||1,2);
+var mob=innerWidth<700,N=mob?35:90;
+function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+rs();addEventListener('resize',function(){rs();mob=innerWidth<700});
+for(var i=0;i<N;i++){var d=Math.random();fl.push({x:Math.random()*W,y:Math.random()*H,r:1+d*3.2,v:.35+d*1.1,a:.35+d*.55,p:Math.random()*6.28,s:.4+Math.random()*.9,w:.6+d*1.2})}
+var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)f()});
+function f(){if(!run)return;x.clearRect(0,0,W,H);
+for(var i=0;i<fl.length;i++){var o=fl[i];o.p+=.012*o.s;o.y+=o.v;o.x+=Math.sin(o.p)*o.w*.5+.12;
+if(o.y>H+6){o.y=-6;o.x=Math.random()*W}if(o.x>W+6)o.x=-6;
+x.beginPath();x.fillStyle='rgba(255,255,255,'+o.a+')';x.shadowColor='rgba(120,150,175,.55)';x.shadowBlur=o.r*1.2;x.arc(o.x,o.y,o.r,0,6.283);x.fill()}
+requestAnimationFrame(f)}
+f()})();
+</script></body>
 </html>
